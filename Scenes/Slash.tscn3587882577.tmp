@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://jehyhw2n2diw"]
+
+[ext_resource type="Texture2D" uid="uid://7jn2ndwmllda" path="res://Sprites/attackt.png" id="1_toeeg"]
+[ext_resource type="Script" uid="uid://lrvqktl1uxs4" path="res://Scenes/slash.gd" id="1_xvggk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvggk"]
+atlas = ExtResource("1_toeeg")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o0t04"]
+atlas = ExtResource("1_toeeg")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1w385"]
+atlas = ExtResource("1_toeeg")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_smt6e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvggk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o0t04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1w385")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r523v"]
+size = Vector2(152, 168)
+
+[node name="Slash" type="Node2D" unique_id=1241016168]
+scale = Vector2(1.0622289, 1.0622289)
+script = ExtResource("1_xvggk")
+metadata/damage = 20
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1004495924]
+texture_filter = 1
+position = Vector2(72, -1)
+rotation = 1.5707964
+scale = Vector2(2.4375, 2.4375)
+sprite_frames = SubResource("SpriteFrames_smt6e")
+frame = 2
+frame_progress = 1.0
+
+[node name="Slash Hitbox" type="Area2D" parent="." unique_id=1969689222]
+position = Vector2(62, -1)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Slash Hitbox" unique_id=1003417893]
+position = Vector2(-12, -10)
+shape = SubResource("RectangleShape2D_r523v")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="area_entered" from="Slash Hitbox" to="." method="_on_slash_hitbox_area_entered"]

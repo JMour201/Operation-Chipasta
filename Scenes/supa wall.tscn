@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://2r0bkruoxbka"]
+
+[ext_resource type="Texture2D" uid="uid://pghiwpkitvr7" path="res://Main Map - Facility/mapt.png" id="1_hau52"]
+[ext_resource type="Script" uid="uid://ltcit3dqyyc2" path="res://Scenes/supa_wall.gd" id="1_pntiy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r523v"]
+atlas = ExtResource("1_hau52")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r523v"]
+size = Vector2(223, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b0tk7"]
+size = Vector2(234, 80)
+
+[node name="SupaWall" type="CharacterBody2D" unique_id=593806595]
+script = ExtResource("1_pntiy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1960495434]
+texture_filter = 1
+position = Vector2(-0.4999962, 0)
+scale = Vector2(1.7421875, 0.625)
+texture = SubResource("AtlasTexture_r523v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1958941427]
+position = Vector2(-1.5, -1)
+shape = SubResource("RectangleShape2D_r523v")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=852260330]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2019677327]
+shape = SubResource("RectangleShape2D_b0tk7")

@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://bgx0q7hak5mtk"]
+
+[ext_resource type="Script" uid="uid://d2a3l3gpuk05t" path="res://Player - Elf/player_ui.gd" id="1_t3kdh"]
+[ext_resource type="Texture2D" uid="uid://0wst66yaxvft" path="res://UI/TempoUI.png" id="2_jckv8"]
+[ext_resource type="Texture2D" uid="uid://jwblvfkjxtny" path="res://UI/Green_circle.png" id="2_lga6g"]
+[ext_resource type="Texture2D" uid="uid://d3rkjquktsn1" path="res://UI/Blue_circle.png" id="3_hdkui"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r523v"]
+atlas = ExtResource("2_jckv8")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0tk7"]
+atlas = ExtResource("2_jckv8")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7iy7"]
+atlas = ExtResource("2_jckv8")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1hpb"]
+atlas = ExtResource("2_jckv8")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jckv8"]
+atlas = ExtResource("2_jckv8")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnpi2"]
+atlas = ExtResource("2_jckv8")
+region = Rect2(64, 0, 64, 64)
+
+[node name="PlayerUi" type="Control" unique_id=1498387188]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1363.0
+offset_top = -766.0
+offset_right = -1363.0
+offset_bottom = -766.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5814551, 1.5814551)
+script = ExtResource("1_t3kdh")
+
+[node name="Tempo_Cooldown" type="TextureProgressBar" parent="." unique_id=1619546614]
+texture_filter = 1
+layout_mode = 0
+offset_left = 847.3209
+offset_top = 574.15485
+offset_right = 911.3209
+offset_bottom = 638.15485
+rotation = 3.1415927
+scale = Vector2(-0.44806945, -0.44806945)
+value = 62.0
+fill_mode = 5
+texture_under = SubResource("AtlasTexture_r523v")
+texture_progress = SubResource("AtlasTexture_b0tk7")
+
+[node name="Bullet_Charges" type="TextureProgressBar" parent="." unique_id=1203358091]
+layout_mode = 0
+offset_left = 909.3203
+offset_top = 544.4453
+offset_right = 2909.3206
+offset_bottom = 2544.4453
+scale = Vector2(0.012, 0.012)
+value = 100.0
+fill_mode = 5
+texture_progress = ExtResource("2_lga6g")
+
+[node name="Health_Bar" type="ProgressBar" parent="." unique_id=850927574]
+modulate = Color(0.68726623, 0, 0.22812957, 1)
+layout_mode = 0
+offset_left = 821.1747
+offset_top = 546.6848
+offset_right = 902.6561
+offset_bottom = 557.3884
+step = 1.0
+value = 73.0
+show_percentage = false
+
+[node name="Bullet_Stall_Cooldown" type="TextureProgressBar" parent="." unique_id=888905237]
+texture_filter = 1
+layout_mode = 0
+offset_left = 822.02747
+offset_top = 565.9346
+offset_right = 886.02747
+offset_bottom = 629.9346
+rotation = 3.1415927
+scale = Vector2(-0.3604978, -0.3604978)
+value = 62.0
+fill_mode = 5
+texture_under = SubResource("AtlasTexture_o7iy7")
+texture_progress = SubResource("AtlasTexture_b1hpb")
+
+[node name="Tempo_Charge" type="TextureProgressBar" parent="." unique_id=1231585990]
+z_index = 2
+layout_mode = 0
+offset_left = 791.54297
+offset_top = 544.44336
+offset_right = 2791.5432
+offset_bottom = 2544.4434
+scale = Vector2(0.012, 0.012)
+value = 100.0
+fill_mode = 4
+texture_progress = ExtResource("3_hdkui")
+
+[node name="Healling_Cooldown" type="TextureProgressBar" parent="." unique_id=934324746]
+texture_filter = 1
+layout_mode = 0
+offset_left = 878.30505
+offset_top = 565.9345
+offset_right = 942.30505
+offset_bottom = 629.9345
+rotation = 3.1415927
+scale = Vector2(-0.3604986, -0.3604986)
+value = 62.0
+fill_mode = 5
+texture_under = SubResource("AtlasTexture_jckv8")
+texture_progress = SubResource("AtlasTexture_wnpi2")

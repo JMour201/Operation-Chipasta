@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://crkw7qk5c3e15"]
+
+[ext_resource type="Script" uid="uid://vv5obava3jum" path="res://Enemies/basebot.gd" id="1_fpuv1"]
+[ext_resource type="Texture2D" uid="uid://c7tm7mu3bhv5s" path="res://Enemies/enemyt.png" id="1_ynny7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r523v"]
+size = Vector2(94, 109)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b0tk7"]
+size = Vector2(90, 98)
+
+[node name="Basebot" type="CharacterBody2D" unique_id=1030388273]
+scale = Vector2(1.1795979, 1.1795979)
+script = ExtResource("1_fpuv1")
+metadata/health = 60
+metadata/firerate = 1.0
+metadata/reactionTime = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=362367783]
+visible = false
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_r523v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=542419645]
+texture_filter = 1
+texture = ExtResource("1_ynny7")
+hframes = 3
+
+[node name="Robot Hitbox" type="Area2D" parent="." unique_id=7383751]
+scale = Vector2(1.4264638, 1.4264638)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Robot Hitbox" unique_id=2048198429]
+position = Vector2(0, 9)
+shape = SubResource("RectangleShape2D_b0tk7")
+
+[node name="PlayerDir" type="RayCast2D" parent="." unique_id=1749643055]
+visible = false
+collision_mask = 9
+
+[node name="FlashTimer" type="Timer" parent="." unique_id=1812590871]
+
+[connection signal="timeout" from="FlashTimer" to="." method="_on_flash_timer_timeout"]
